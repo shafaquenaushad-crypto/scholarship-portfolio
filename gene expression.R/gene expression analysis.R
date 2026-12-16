@@ -1,26 +1,16 @@
-
 data <- read.csv(file.choose(), header = TRUE)
-
-
-print(dim(data))
+cat("Dimensions of the dataset:", dim(data), "\n")
+cat("First few rows of the dataset:\n")
 print(head(data))
-print(colnames(data))
+cat("Column names of the dataset:", colnames(data), "\n")
 str(data)
-
-
-print(sum(is.na(data)))
-print(sum(duplicated(data)))
-
+cat("Total missing values in the dataset:", sum(is.na(data)), "\n")
+cat("Total duplicated rows in the dataset:", sum(duplicated(data)), "\n")
 numeric_data <- data[, sapply(data, is.numeric), drop = FALSE]
-
-
-print(sum(as.matrix(numeric_data) < 0, na.rm = TRUE))
-print(sum(as.matrix(numeric_data) == 0, na.rm = TRUE))
-
-
+cat("Total negative values in numeric data:", sum(as.matrix(numeric_data) < 0, na.rm = TRUE), "\n")
+cat("Total zero values in numeric data:", sum(as.matrix(numeric_data) == 0, na.rm = TRUE), "\n")
+cat("Summary statistics for numeric data:\n")
 print(summary(numeric_data))
-
-
 if (ncol(numeric_data) > 0) {
   boxplot(numeric_data,
           main = "Gene Expression Distribution",
@@ -28,5 +18,5 @@ if (ncol(numeric_data) > 0) {
           ylab = "Expression Value",
           las = 2)
 } else {
-  print("No numerical columns found in the dataset.")
+  cat("No numerical columns found in the dataset.\n")
 }
