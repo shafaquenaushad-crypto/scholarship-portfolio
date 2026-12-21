@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 from collections import Counter
 
-Entrez.email = "your_email@example.com"
+Entrez.email = "shafaquenaushad@gmail.com"
 
 print("Downloading BRCA1 protein sequence...")
 
